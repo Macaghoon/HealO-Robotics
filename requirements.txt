@@ -1,0 +1,37 @@
+pyttsx3
+opencv-python
+numpy
+
+# Phase 5d: warm neural voice (replaces robotic espeak as the primary TTS).
+# Needs a voice file at Robotic_models/piper/<voice>.onnx (+ .onnx.json).
+# Default voice: en_US-lessac-medium (warm female, ~80 MB).
+# Download:
+#   wget https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/lessac/medium/en_US-lessac-medium.onnx
+#   wget https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json
+# China-network mirror:
+#   wget https://hf-mirror.com/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/lessac/medium/en_US-lessac-medium.onnx
+piper-tts
+# Burn classifier runtime. ai-edge-litert is Google's current TFLite Python
+# package (rebrand of tflite-runtime, ~2024+). It carries newer opcodes
+# (e.g. FULLY_CONNECTED v12) that models exported with TF >=2.17 require.
+# Requires Python >=3.9. Not mirrored by aliyun -- install from real PyPI:
+#   pip install -i https://pypi.org/simple ai-edge-litert
+# Legacy fallback (older models only): tflite-runtime (max 2.14.0).
+# Heavy fallback (works everywhere): tensorflow.
+ai-edge-litert
+
+# Phase 3: speech-to-text for the follow-up conversation.
+# Vosk is offline (no API key, no internet). Pair with the small en-us
+# model at Robotic_models/vosk/vosk-model-small-en-us-0.15/ (~50 MB).
+# sounddevice captures from the mic (needs libportaudio2 system pkg).
+vosk
+sounddevice
+
+# Phase 5b: person identification. dlib-based face recognition; CPU-only.
+# Wheels exist for Python 3.10 + Linux x86_64; otherwise compiles dlib
+# from source (needs `sudo apt install cmake build-essential libboost-all-dev`).
+# Also requires face_recognition_models (NOT on PyPI -- install from GitHub):
+#   pip install git+https://github.com/ageitgey/face_recognition_models
+# China-network mirror if GitHub is slow:
+#   pip install git+https://ghproxy.com/https://github.com/ageitgey/face_recognition_models.git
+face_recognition

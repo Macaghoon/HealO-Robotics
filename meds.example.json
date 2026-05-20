@@ -1,0 +1,19 @@
+{
+  "_comment": "Copy this file to meds.json (which is gitignored) and edit your real schedule there.",
+  "_format": "Each key is a lowercase user name (must match the enrolled face name). Each medicine has a `name`, list of `times` in 24h HH:MM, optional `min_spacing_hours` between doses, and optional `notes`.",
+
+  "farhan": [
+    {
+      "name": "Vitamin D",
+      "times": ["08:00", "20:00"],
+      "min_spacing_hours": 8,
+      "notes": "Take with food"
+    },
+    {
+      "name": "Multivitamin",
+      "times": ["09:00"],
+      "min_spacing_hours": 12,
+      "notes": ""
+    }
+  ]
+}

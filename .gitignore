@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Runtime output
+captures/*.jpg
+captures/*.jpeg
+captures/*.png
+cam_test/
+logs/*.log
+
+# Biometric data (face encodings) -- never commit
+enrolled_users/
+
+# Personal medicine schedule -- contains health info; copy meds.example.json
+# to meds.json and edit there.
+meds.json
+
+# Voice-saved notes / facts (Phase 5f) -- contains personal info.
+notes.json
+
+# One-time voice reminders (Phase 5g) -- personal scheduling info.
+reminders.json
+
+# Large model weights -- README documents how to re-download.
+# Includes the burn classifier (.tflite), Vosk STT models (~2.7 GB),
+# Piper TTS voice (~80 MB). Keep code in git, not weights.
+Robotic_models/
+
+# Claude Code session data
+.claude/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp

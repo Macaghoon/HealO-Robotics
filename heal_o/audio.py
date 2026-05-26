@@ -29,17 +29,12 @@ except Exception:
     _VOSK_AVAILABLE = False
 
 
-SAMPLE_RATE = 16000
-_PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+from heal_o import config
 
-# Pick the first Vosk model that exists. Standard (en-us-0.22, ~1.8 GB) is
-# preferred; falls back to the small one (~50 MB) if it isn't present.
-_VOSK_DIR = os.path.join(_PROJECT_ROOT, "Robotic_models", "vosk")
-_VOSK_CANDIDATES = [
-    "vosk-model-en-us-0.22",          # standard, ~2x better WER
-    "vosk-model-en-us-0.42-gigaspeech",  # alt: GigaSpeech-trained
-    "vosk-model-small-en-us-0.15",    # original small fallback
-]
+SAMPLE_RATE = 16000
+_PROJECT_ROOT = config.PROJECT_ROOT
+_VOSK_DIR = config.VOSK_DIR
+_VOSK_CANDIDATES = config.VOSK_MODEL_CANDIDATES
 MODEL_PATH = next(
     (os.path.join(_VOSK_DIR, n) for n in _VOSK_CANDIDATES
      if os.path.isdir(os.path.join(_VOSK_DIR, n))),

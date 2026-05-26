@@ -21,6 +21,8 @@ Public API:
 import os
 import threading
 
+from heal_o import config
+
 try:
     import cv2
     _CV2 = True
@@ -40,7 +42,7 @@ def is_enabled():
     and the user hasn't opted out via HEAL_O_NO_PREVIEW=1."""
     if not _CV2:
         return False
-    if os.environ.get("HEAL_O_NO_PREVIEW") == "1":
+    if config.NO_PREVIEW:
         return False
     return bool(os.environ.get("DISPLAY")
                 or os.environ.get("WAYLAND_DISPLAY"))

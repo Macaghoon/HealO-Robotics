@@ -22,9 +22,11 @@ import os
 from datetime import datetime
 from typing import List
 
+from heal_o import config
 
-_PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-NOTES_PATH = os.path.join(_PROJECT_ROOT, "notes.json")
+
+_PROJECT_ROOT = config.PROJECT_ROOT
+NOTES_PATH = config.NOTES_JSON
 
 
 def _load() -> list:

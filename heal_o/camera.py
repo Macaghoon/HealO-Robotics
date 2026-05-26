@@ -29,28 +29,16 @@ try:
 except Exception:
     _CV2_AVAILABLE = False
 
-# ---------------------------------------------------------------------------
-# Robot camera config -- ONE source of truth for the whole project.
-# capture.py and live_view.py import these so they cannot drift.
-#
-# ROBOT_CAMERA_INDEX is the cv2.VideoCapture index that maps to the robot's
-# USB webcam (Logitech C270). The HP Full-HD camera built into the laptop
-# lives at indexes 0/2 -- we deliberately do NOT use those.
-#
-# ROBOT_CAMERA_NAME_HINT is checked at open time against the kernel's
-# device name; if the opened device does not contain this string, a loud
-# warning is printed so a wrong index can never silently use the laptop cam.
-# ---------------------------------------------------------------------------
-ROBOT_CAMERA_INDEX = 2
-# Kernel reports the Logitech C270 by its USB ID, not its product name,
-# in /sys/class/video4linux/video*/name. So we match on that.
-# (046d = Logitech vendor, 0825 = C270 product.)
-ROBOT_CAMERA_NAME_HINT = "046d:0825"
+from heal_o import config
 
-# Folder where prepared demo images live (section 9: always have backups).
-_PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-_DEMO_DIR = os.path.join(_PROJECT_ROOT, "demo_images")
-_CAPTURES_DIR = os.path.join(_PROJECT_ROOT, "captures")
+# Re-exported here so existing `from heal_o.camera import ROBOT_CAMERA_INDEX`
+# keeps working. Canonical values live in heal_o/config.py.
+ROBOT_CAMERA_INDEX = config.ROBOT_CAMERA_INDEX
+ROBOT_CAMERA_NAME_HINT = config.ROBOT_CAMERA_NAME_HINT
+
+_PROJECT_ROOT = config.PROJECT_ROOT
+_DEMO_DIR = config.DEMO_IMAGES_DIR
+_CAPTURES_DIR = config.CAPTURES_DIR
 _CAPTURE_PATH = os.path.join(_CAPTURES_DIR, "camera_capture.jpg")
 os.makedirs(_CAPTURES_DIR, exist_ok=True)
 

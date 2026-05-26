@@ -26,7 +26,7 @@ from heal_o.camera import (
     _warn_if_wrong_camera,
     ROBOT_CAMERA_INDEX,
 )
-from heal_o import burn_classifier, conversation
+from heal_o import burn_classifier, conversation, config
 from heal_o.burn_responses import respond, _SCRIPTS, _LOW_CONFIDENCE_SCRIPT, LOW_CONFIDENCE
 
 
@@ -58,7 +58,7 @@ def _silence_libjpeg():
     the block. Acceptable for a demo loop; set HEAL_O_KEEP_STDERR=1 to
     bypass for debugging.
     """
-    if os.environ.get("HEAL_O_KEEP_STDERR") == "1":
+    if config.KEEP_STDERR:
         yield
         return
     sys.stderr.flush()

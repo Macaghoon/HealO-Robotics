@@ -180,6 +180,9 @@ SCHEDULE_PATTERNS = (
     re.compile(r"^\s*schedule\s+(.+)$", re.IGNORECASE),
     re.compile(r"^\s*set\s+(?:a\s+)?reminder\s+(?:for\s+|to\s+)?(.+)$", re.IGNORECASE),
     re.compile(r"^\s*add\s+(.+?)\s+to\s+my\s+(?:schedule|meds|medicine|reminders)\b", re.IGNORECASE),
+    # "remember to take vitamin D at 8am" -- bears a time, so route to
+    # SCHEDULE before REMEMBER catches the literal "remember ..." pattern.
+    re.compile(r"^\s*(?:please\s+)?remember\s+to\s+(.+?)\s+(?:at|every|each)\s+(.+)$", re.IGNORECASE),
 )
 
 FORGET_PATTERNS = (
@@ -343,7 +346,8 @@ def _ask_llm(question):
 
 def _ask_with_mic(prompt_text, max_seconds=6.0):
     """Speak a prompt and listen for one reply (~6 s). Returns the text
-    or None. Holds MIC_BUSY so the wake-listener pauses."""
+    or None. Caller is responsible for holding MIC_BUSY around the
+    enclosing dialog so the wake-listener cooperatively pauses."""
     speak(prompt_text)
     try:
         return _stt_listen(max_seconds=max_seconds)
@@ -381,6 +385,10 @@ def _handle_schedule(command):
     then route to meds.json (daily) or reminders.json (one-time)."""
     MIC_BUSY.set()
     try:
+        # Pull in any external edits to meds.json before we mutate +
+        # save, so a hand-edit between sessions is not overwritten.
+        meds_mod.SCHEDULE._maybe_reload()
+
         speak("Let me think for a moment.")
         parsed = timeparse.extract_schedule(command)
         if parsed is None or parsed.get("fire_at") is None:

@@ -16,9 +16,11 @@ import json
 import urllib.request
 import urllib.error
 
-OLLAMA_BASE = "http://localhost:11434"
-DEFAULT_MODEL = "llama3.1:8b"
-DEFAULT_TIMEOUT = 30  # seconds; CPU inference of an 8B model is slow
+from heal_o import config
+
+OLLAMA_BASE = config.OLLAMA_BASE
+DEFAULT_MODEL = config.OLLAMA_MODEL
+DEFAULT_TIMEOUT = config.OLLAMA_TIMEOUT_SEC
 
 
 def is_available(timeout=2):

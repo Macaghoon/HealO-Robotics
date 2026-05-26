@@ -20,11 +20,14 @@ import shutil
 import subprocess
 
 # --- Layer 1: Piper neural TTS (offline, neural, warm) ---
-# Lives at Robotic_models/piper/<voice>.onnx + .onnx.json
-_PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-_PIPER_DIR = os.path.join(_PROJECT_ROOT, "Robotic_models", "piper")
-PIPER_VOICE = os.environ.get("HEAL_O_PIPER_VOICE", "en_US-lessac-medium")
-_PIPER_MODEL_PATH = os.path.join(_PIPER_DIR, f"{PIPER_VOICE}.onnx")
+# Voice + paths live in heal_o/config.py. HEAL_O_PIPER_VOICE env swap
+# happens there.
+from heal_o import config
+
+_PROJECT_ROOT = config.PROJECT_ROOT
+_PIPER_DIR = config.PIPER_DIR
+PIPER_VOICE = config.PIPER_VOICE
+_PIPER_MODEL_PATH = config.PIPER_MODEL_PATH
 
 try:
     from piper import PiperVoice

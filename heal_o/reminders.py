@@ -32,9 +32,11 @@ import secrets
 from datetime import datetime
 from typing import List, Optional
 
+from heal_o import config
 
-_PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-REMINDERS_PATH = os.path.join(_PROJECT_ROOT, "reminders.json")
+
+_PROJECT_ROOT = config.PROJECT_ROOT
+REMINDERS_PATH = config.REMINDERS_JSON
 
 
 def _load() -> dict:

@@ -35,8 +35,10 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import List, Optional
 
-_PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-MEDS_CONFIG = os.path.join(_PROJECT_ROOT, "meds.json")
+from heal_o import config
+
+_PROJECT_ROOT = config.PROJECT_ROOT
+MEDS_CONFIG = config.MEDS_JSON
 
 # How many minutes after a scheduled time the med is still "due"
 WINDOW_MINUTES = 30

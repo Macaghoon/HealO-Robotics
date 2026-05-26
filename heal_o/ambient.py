@@ -75,11 +75,11 @@ PREVIEW_FRAME_INTERVAL = 1.0 / PREVIEW_FPS
 
 
 def _interval_factor():
-    """Read HEAL_O_REMINDER_FACTOR (default 1.0 = short demo intervals)."""
-    try:
-        return max(0.1, float(os.environ.get("HEAL_O_REMINDER_FACTOR", "1.0")))
-    except ValueError:
-        return 1.0
+    """Reminder-interval multiplier. 1.0 = short demo intervals,
+    20.0 = realistic. Canonical source: heal_o.config.REMINDER_FACTOR
+    (env: HEAL_O_REMINDER_FACTOR)."""
+    from heal_o import config
+    return config.REMINDER_FACTOR
 
 
 @dataclass
@@ -441,14 +441,18 @@ class AmbientLoop:
                         if self._stable_count >= STABLE_PRESENCE_FRAMES:
                             # Phase 5e: per-user scheduled meds win over
                             # the generic hydration/posture reminders.
-                            # 'anyone' (no enrolment) has no user key, so
-                            # no med dialog -- still fires generic reminders.
-                            user_key = (last_state if last_state != "anyone"
-                                        else None)
-                            due_meds = (meds.SCHEDULE.due_for(user_key)
-                                        if user_key else [])
+                            # When face recognition is off ('anyone'),
+                            # fall back to the "default" key so meds
+                            # added via SCHEDULE before anyone is
+                            # enrolled still fire for any visible face.
+                            recognized = (last_state
+                                          if last_state != "anyone"
+                                          else None)
+                            storage_key = recognized or "default"
+                            due_meds = meds.SCHEDULE.due_for(storage_key)
                             if due_meds:
-                                self._run_med_dialog(user_key, due_meds[0])
+                                self._run_med_dialog(recognized,
+                                                     due_meds[0])
                             else:
                                 self._maybe_fire()
 

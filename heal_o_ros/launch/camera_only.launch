@@ -1,0 +1,29 @@
+<launch>
+  <!--
+    camera_only.launch
+    Brings up just camera_node so you can verify the Image stream
+    is published before adding downstream consumers.
+
+    Test:
+      roslaunch heal_o_ros camera_only.launch
+      rostopic hz /heal_o/image_raw          # should match fps
+      rosrun image_view image_view image:=/heal_o/image_raw
+  -->
+  <rosparam command="load"
+            file="$(find heal_o_ros)/config/robot_config.yaml" />
+
+  <arg name="video_device" default="2" />
+  <arg name="fps" default="10.0" />
+
+  <group ns="heal_o">
+    <node
+      name="camera_node"
+      pkg="heal_o_ros"
+      type="camera_node.py"
+      output="screen"
+    >
+      <param name="video_device" value="$(arg video_device)" />
+      <param name="fps" value="$(arg fps)" />
+    </node>
+  </group>
+</launch>

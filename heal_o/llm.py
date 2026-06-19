@@ -21,6 +21,7 @@ from heal_o import config
 OLLAMA_BASE = config.OLLAMA_BASE
 DEFAULT_MODEL = config.OLLAMA_MODEL
 DEFAULT_TIMEOUT = config.OLLAMA_TIMEOUT_SEC
+DEFAULT_KEEP_ALIVE = config.OLLAMA_KEEP_ALIVE
 
 
 def is_available(timeout=2):
@@ -46,6 +47,7 @@ def generate(prompt, system=None, model=DEFAULT_MODEL,
         "model": model,
         "prompt": prompt,
         "stream": False,
+        "keep_alive": DEFAULT_KEEP_ALIVE,  # pin the model in RAM
         "options": {
             "temperature": temperature,
             "num_predict": max_tokens,
@@ -87,6 +89,7 @@ def chat(messages, system=None, model=DEFAULT_MODEL,
         "model": model,
         "messages": list(messages),
         "stream": False,
+        "keep_alive": DEFAULT_KEEP_ALIVE,  # pin the model in RAM
         "options": {
             "temperature": temperature,
             "num_predict": max_tokens,

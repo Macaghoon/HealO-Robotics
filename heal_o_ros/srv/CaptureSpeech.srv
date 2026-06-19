@@ -1,0 +1,10 @@
+# CaptureSpeech.srv
+# One-shot speech capture without needing the "Heal-O" wake word.
+# Used by dialog_node for multi-turn flows (schedule read-back,
+# medicine acknowledgement). stt_node pauses its continuous wake
+# listener for the duration, then resumes.
+float32 max_seconds
+---
+bool success
+string text
+string message

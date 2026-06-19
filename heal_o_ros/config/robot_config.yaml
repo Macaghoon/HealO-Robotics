@@ -1,0 +1,45 @@
+# robot_config.yaml
+# Heal-O runtime parameters loaded onto the parameter server by the
+# launch files. Mirrors the tuning knobs that live in heal_o.config
+# on the Python side -- this is just the ROS-visible subset.
+#
+# Loaded via:
+#   <rosparam command="load"
+#             file="$(find heal_o_ros)/config/robot_config.yaml" />
+# in foundation.launch and the per-node launch files.
+#
+# Override an individual value on the command line:
+#   roslaunch heal_o_ros foundation.launch video_device:=0
+#   (launch args still take precedence over the YAML defaults.)
+
+heal_o:
+  # --- camera_node ---
+  camera:
+    video_device: 2          # /dev/video2 = Logitech C270 on the dev rig
+    image_width: 640
+    image_height: 480
+    fps: 10.0
+    frame_id: "heal_o_camera"
+
+  # --- vision_node ---
+  vision:
+    presence_rate_hz: 2.0    # how often Presence msgs are published
+    min_face_size: 60        # Haar minSize edge in px
+
+  # --- stt_node ---
+  stt:
+    command_max_seconds: 6.0 # listen window after wake-word fires
+    enabled: true
+
+  # --- dialog_node ---
+  dialog:
+    wait_services_timeout_sec: 60.0
+    greet_on_startup: true
+
+  # --- llm_node ---
+  llm:
+    # These mirror heal_o.config.OLLAMA_MODEL etc. Override here
+    # (or via HEAL_O_OLLAMA_MODEL env var) when switching backends.
+    model: "llama3.1:8b"
+    base_url: "http://localhost:11434"
+    timeout_sec: 30

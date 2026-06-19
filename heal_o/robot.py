@@ -83,10 +83,14 @@ def speak(text):
         _raw_speak(text)
 
 
-# Wake variants. Vosk small en-us mishears "Heal-O" as one of these.
+# Wake variants. Vosk en-us mishears "Heal-O" as one of these.
+# 'healer' / 'he healer' / 'hilo' added 2026-05-26 after observing
+# the standard model frequently transcribes "Heal-O" as those strings
+# during the ROS rollout.
 WAKE_WORDS = (
     "heal o", "heal-o", "heelo", "heel o", "healo", "heel-o",
     "hello", "halo", "hey heal", "hey hello", "hey halo", "yellow",
+    "healer", "he healer", "hilo", "heel low",
 )
 
 # Long-running streams build up state in Kaldi; we refresh every N seconds.
@@ -206,6 +210,36 @@ RESUME_PATTERNS = (
     re.compile(r"resume\s+(.+?)\s*$", re.IGNORECASE),
 )
 
+# Phase 5i: voice face enrollment. The "admin" prefix is OPTIONAL but
+# encouraged -- it prevents a casual conversation containing "register"
+# from triggering enrollment. The (?:\w+\s+){0,3} filler allows
+# natural phrasings like "register a new face" or "enroll my new face".
+REGISTER_PATTERNS = (
+    re.compile(
+        r"^\s*(?:admin\s+)?(?:register|enroll)\s+(?:\w+\s+){0,3}?face\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"^\s*(?:admin\s+)?(?:remember|recognize|save)\s+my\s+face\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"^\s*(?:admin\s+)?add\s+(?:a\s+)?new\s+user\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"^\s*(?:admin\s+)?(?:register|enroll)\s+me\b",
+        re.IGNORECASE,
+    ),
+)
+
+
+def _is_register_command(command):
+    for pat in REGISTER_PATTERNS:
+        if pat.search(command):
+            return True
+    return False
+
 _QA_SYSTEM_PROMPT = (
     "You are Heal-O, a friendly health-companion robot speaking aloud "
     "to a student. Answer the student's question in 1 to 3 short "
@@ -276,6 +310,8 @@ def parse_intent(command):
         return "UNKNOWN"
     c = command.lower().strip()
 
+    if _is_register_command(c):
+        return "REGISTER"
     if _extract_resume_subject(c):
         return "RESUME"
     if _extract_forget_subject(c):

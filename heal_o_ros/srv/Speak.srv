@@ -1,0 +1,7 @@
+# Speak.srv
+# Synthesize and play `text` through the active TTS layer (Piper/espeak/print).
+# Blocks until playback completes so the caller knows audio is finished.
+string text
+---
+bool success
+string message

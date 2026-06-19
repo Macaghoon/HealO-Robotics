@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>heal_o_ros</name>
+  <version>0.1.0</version>
+  <description>
+    Heal-O health-companion robot — ROS Noetic package.
+    Wraps the heal_o Python application (camera, burn classifier,
+    Vosk STT, Ollama LLM, Piper/espeak TTS, face presence, intent
+    dispatch, scheduled reminders) as a set of cooperating ROS nodes
+    so the full pipeline can run on the Jupiter Robot 2 platform.
+  </description>
+
+  <maintainer email="kidsparadisecorp@gmail.com">Heal-O team</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>cv_bridge</build_depend>
+  <build_depend>message_generation</build_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+  <build_depend>std_msgs</build_depend>
+
+  <build_export_depend>cv_bridge</build_export_depend>
+  <build_export_depend>rospy</build_export_depend>
+  <build_export_depend>sensor_msgs</build_export_depend>
+  <build_export_depend>std_msgs</build_export_depend>
+
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>message_runtime</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+
+  <export>
+  </export>
+</package>

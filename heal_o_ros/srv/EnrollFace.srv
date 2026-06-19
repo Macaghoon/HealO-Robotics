@@ -1,0 +1,15 @@
+# EnrollFace.srv
+# Capture `num_frames` from vision_node's cached camera stream
+# (spaced ~0.8 s apart so the user can move slightly between shots),
+# encode each via the dlib face_recognition model running in the
+# conda-env worker, and save the resulting stack as
+# enrolled_users/<name>.npy.
+#
+# Returns the count of frames that produced a usable encoding so the
+# caller can warn if quality was poor (e.g. low light, no face).
+string name
+int32 num_frames
+---
+bool success
+int32 saved_encodings
+string message

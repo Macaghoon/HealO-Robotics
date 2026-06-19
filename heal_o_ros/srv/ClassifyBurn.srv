@@ -1,0 +1,16 @@
+# ClassifyBurn.srv
+# Run the MobileNetV2-based burn classifier on one image.
+# Request can either pass an image inline (sensor_msgs/Image) OR an
+# empty image and rely on the most recent /heal_o/image_raw frame
+# cached in vision_node.
+sensor_msgs/Image image
+bool use_latest_frame
+---
+bool success
+string label              # "degree_1" | "degree_2" | "degree_3" | "no_burn"
+float32 confidence        # 0.0 - 1.0 for the top class
+float32 degree_1_prob
+float32 degree_2_prob
+float32 degree_3_prob
+float32 no_burn_prob
+string message

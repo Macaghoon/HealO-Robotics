@@ -1,0 +1,32 @@
+<launch>
+  <!--
+    stt_only.launch
+    Just stt_node + intent_node so you can verify wake-word and
+    transcript publication without TTS / LLM in the loop.
+
+    Test:
+      roslaunch heal_o_ros stt_only.launch
+      rostopic echo /heal_o/wake             (one Empty msg per wake)
+      rostopic echo /heal_o/transcript       (one String per command)
+      rostopic echo /heal_o/intent           (intent classification)
+      # Say "Heal-O ... what is a burn"
+  -->
+  <rosparam command="load"
+            file="$(find heal_o_ros)/config/robot_config.yaml" />
+
+  <group ns="heal_o">
+    <node
+      name="stt_node"
+      pkg="heal_o_ros"
+      type="stt_node.py"
+      output="screen"
+    />
+
+    <node
+      name="intent_node"
+      pkg="heal_o_ros"
+      type="intent_node.py"
+      output="screen"
+    />
+  </group>
+</launch>

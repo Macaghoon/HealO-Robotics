@@ -1,0 +1,36 @@
+<launch>
+  <!--
+    vision_only.launch
+    Camera + vision node, no STT/dialog. Use to test the Presence
+    topic and the classify_burn service in isolation.
+
+    Test:
+      roslaunch heal_o_ros vision_only.launch
+      rostopic echo /heal_o/presence        # state changes as you sit / leave
+      rosservice call /classify_burn "image: {} use_latest_frame: true"
+  -->
+  <rosparam command="load"
+            file="$(find heal_o_ros)/config/robot_config.yaml" />
+
+  <arg name="video_device" default="2" />
+  <arg name="fps" default="10.0" />
+
+  <group ns="heal_o">
+    <node
+      name="camera_node"
+      pkg="heal_o_ros"
+      type="camera_node.py"
+      output="screen"
+    >
+      <param name="video_device" value="$(arg video_device)" />
+      <param name="fps" value="$(arg fps)" />
+    </node>
+
+    <node
+      name="vision_node"
+      pkg="heal_o_ros"
+      type="vision_node.py"
+      output="screen"
+    />
+  </group>
+</launch>

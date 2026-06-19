@@ -1,0 +1,105 @@
+<launch>
+  <!--
+    foundation.launch
+    Starts the full Heal-O ROS stack: camera -> vision (Haar +
+    classifier service) -> stt -> intent -> dialog, with tts + llm
+    as service backends.
+
+    Recommended use:
+      roslaunch heal_o_ros foundation.launch
+    Then say "Heal-O ... what is a second degree burn".
+
+    Override the camera index (e.g. on the Jupiter robot):
+      roslaunch heal_o_ros foundation.launch video_device:=0
+  -->
+
+  <!-- Single source of truth for runtime knobs. Override individual
+       values via <arg> below or with `_<name>:=<value>` on the
+       command line; the YAML provides the defaults. -->
+  <rosparam command="load"
+            file="$(find heal_o_ros)/config/robot_config.yaml" />
+
+  <arg name="video_device" default="2" />
+  <arg name="image_width" default="640" />
+  <arg name="image_height" default="480" />
+  <arg name="fps" default="10.0" />
+  <arg name="presence_rate_hz" default="2.0" />
+  <arg name="command_max_seconds" default="6.0" />
+  <arg name="greet_on_startup" default="true" />
+
+  <!-- All Heal-O nodes live in the /heal_o namespace so rqt_graph
+       groups them visually. Topic names in the Python source use
+       absolute paths (e.g. /heal_o/image_raw) so they are NOT
+       double-prefixed; service names are relative so they correctly
+       resolve to /heal_o/speak_text etc. inside this group. -->
+  <group ns="heal_o">
+    <node
+      name="camera_node"
+      pkg="heal_o_ros"
+      type="camera_node.py"
+      output="screen"
+    >
+      <param name="video_device" value="$(arg video_device)" />
+      <param name="image_width"  value="$(arg image_width)" />
+      <param name="image_height" value="$(arg image_height)" />
+      <param name="fps"          value="$(arg fps)" />
+    </node>
+
+    <node
+      name="vision_node"
+      pkg="heal_o_ros"
+      type="vision_node.py"
+      output="screen"
+    >
+      <param name="presence_rate_hz" value="$(arg presence_rate_hz)" />
+    </node>
+
+    <node
+      name="stt_node"
+      pkg="heal_o_ros"
+      type="stt_node.py"
+      output="screen"
+    >
+      <param name="command_max_seconds" value="$(arg command_max_seconds)" />
+    </node>
+
+    <node
+      name="intent_node"
+      pkg="heal_o_ros"
+      type="intent_node.py"
+      output="screen"
+    />
+
+    <node
+      name="tts_node"
+      pkg="heal_o_ros"
+      type="tts_node.py"
+      output="screen"
+    />
+
+    <node
+      name="llm_node"
+      pkg="heal_o_ros"
+      type="llm_node.py"
+      output="screen"
+    />
+
+    <node
+      name="dialog_node"
+      pkg="heal_o_ros"
+      type="dialog_node.py"
+      output="screen"
+    >
+      <param name="greet_on_startup" value="$(arg greet_on_startup)" />
+    </node>
+
+    <!-- Visual feedback: "what the robot sees" window. Disabled
+         silently if no DISPLAY or HEAL_O_NO_PREVIEW=1. -->
+    <node
+      name="preview_node"
+      pkg="heal_o_ros"
+      type="preview_node.py"
+      output="screen"
+    />
+  </group>
+</launch>

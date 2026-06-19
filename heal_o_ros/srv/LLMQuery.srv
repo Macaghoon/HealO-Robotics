@@ -1,0 +1,12 @@
+# LLMQuery.srv
+# Single-turn prompt to the local Ollama LLM (llama3.1:8b).
+# Returns the reply text or success=false with a reason if the model
+# was unreachable / timed out / produced empty output.
+string prompt
+string system
+float32 temperature
+int32 max_tokens
+---
+bool success
+string reply
+string message

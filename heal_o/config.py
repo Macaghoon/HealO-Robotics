@@ -65,8 +65,16 @@ PIPER_MODEL_PATH = os.path.join(PIPER_DIR, f"{PIPER_VOICE}.onnx")
 # --- LLM (Ollama) --------------------------------------------------------
 OLLAMA_BASE = os.environ.get("HEAL_O_OLLAMA_BASE", "http://localhost:11434")
 OLLAMA_MODEL = os.environ.get("HEAL_O_OLLAMA_MODEL", "llama3.1:8b")
-# CPU inference of an 8B model is slow; the timeout accommodates that.
-OLLAMA_TIMEOUT_SEC = 30
+# CPU inference of an 8B model is slow. The timeout has to cover both
+# (a) a normal warm response (~5-15 s) and (b) the worst-case cold
+# start where Ollama needs to load the 4.6 GB model from disk
+# (~30 s on this rig). 60 s gives us margin for both.
+OLLAMA_TIMEOUT_SEC = 60
+# Tell Ollama to keep the model in RAM for this long after each call,
+# preventing the 5-min-idle eviction that causes cold reloads
+# mid-demo. "30m" handles long demo sessions; set to "-1" to pin
+# forever (more RAM but fastest).
+OLLAMA_KEEP_ALIVE = os.environ.get("HEAL_O_OLLAMA_KEEP_ALIVE", "30m")
 
 
 # --- Runtime knobs (env-var driven) --------------------------------------

@@ -1,0 +1,41 @@
+<launch>
+  <!--
+    dialog_only.launch
+    Dialog + TTS + LLM only. No camera, no STT.
+    Lets you test Q&A flow by simulating an Intent from the
+    command line.
+
+    Test:
+      roslaunch heal_o_ros dialog_only.launch
+      # Once "Hi, I am Heal-O ..." plays, simulate a question:
+      rostopic pub -1 /heal_o/intent heal_o_ros/Intent \
+        "{name: 'QUESTION', command: 'what is a second degree burn',
+          stamp: now}"
+      # dialog_node will call llm_query and then speak_text
+  -->
+  <rosparam command="load"
+            file="$(find heal_o_ros)/config/robot_config.yaml" />
+
+  <group ns="heal_o">
+    <node
+      name="tts_node"
+      pkg="heal_o_ros"
+      type="tts_node.py"
+      output="screen"
+    />
+
+    <node
+      name="llm_node"
+      pkg="heal_o_ros"
+      type="llm_node.py"
+      output="screen"
+    />
+
+    <node
+      name="dialog_node"
+      pkg="heal_o_ros"
+      type="dialog_node.py"
+      output="screen"
+    />
+  </group>
+</launch>

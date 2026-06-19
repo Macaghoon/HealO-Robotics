@@ -39,3 +39,13 @@ Robotic_models/
 .idea/
 .DS_Store
 *.swp
+
+# catkin build artifacts (regenerable)
+catkin_ws/build/
+catkin_ws/devel/
+catkin_ws/install/
+
+# catkin build artifacts (regenerable)
+catkin_ws/build/
+catkin_ws/devel/
+catkin_ws/install/

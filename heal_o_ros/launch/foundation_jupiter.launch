@@ -1,0 +1,100 @@
+<launch>
+  <!--
+    foundation_jupiter.launch
+    Heal-O ROS stack wired into the Jupiter Robot 2 platform.
+
+    Differences vs. foundation.launch:
+      * Our camera_node is NOT started. Vision instead consumes the
+        Jupiter camera driver's /usb_cam/image_raw topic, which is
+        the convention used across jupiterobot2_vision_*.
+
+    Prerequisite (run in a separate terminal first):
+        roslaunch jupiterobot2_bringup jupiterobot2_bringup.launch
+      This brings up the Jupiter base, IMU, LIDAR, and the USB
+      camera driver that publishes /usb_cam/image_raw.
+
+      Both ~/catkin_ws (Jupiter packages) AND this isolated
+      workspace must be sourced in the terminal where this launch
+      runs. See README "Integration with the Jupiter Robot 2
+      platform" for the recommended sourcing order.
+
+    Usage:
+      roslaunch heal_o_ros foundation_jupiter.launch
+
+    Override the image source if a different camera topic is used:
+      roslaunch heal_o_ros foundation_jupiter.launch \
+          image_topic:=/your/camera/image_raw
+  -->
+
+  <arg name="image_topic" default="/usb_cam/image_raw" />
+  <arg name="presence_rate_hz" default="2.0" />
+  <arg name="command_max_seconds" default="6.0" />
+  <arg name="greet_on_startup" default="true" />
+
+  <rosparam command="load"
+            file="$(find heal_o_ros)/config/robot_config.yaml" />
+
+  <!-- Heal-O nodes (camera_node is NOT started; vision consumes
+       Jupiter's /usb_cam/image_raw via the image_topic param). -->
+  <group ns="heal_o">
+    <node
+      name="vision_node"
+      pkg="heal_o_ros"
+      type="vision_node.py"
+      output="screen"
+    >
+      <param name="image_topic"      value="$(arg image_topic)" />
+      <param name="presence_rate_hz" value="$(arg presence_rate_hz)" />
+    </node>
+
+    <node
+      name="stt_node"
+      pkg="heal_o_ros"
+      type="stt_node.py"
+      output="screen"
+    >
+      <param name="command_max_seconds" value="$(arg command_max_seconds)" />
+    </node>
+
+    <node
+      name="intent_node"
+      pkg="heal_o_ros"
+      type="intent_node.py"
+      output="screen"
+    />
+
+    <node
+      name="tts_node"
+      pkg="heal_o_ros"
+      type="tts_node.py"
+      output="screen"
+    />
+
+    <node
+      name="llm_node"
+      pkg="heal_o_ros"
+      type="llm_node.py"
+      output="screen"
+    />
+
+    <node
+      name="dialog_node"
+      pkg="heal_o_ros"
+      type="dialog_node.py"
+      output="screen"
+    >
+      <param name="greet_on_startup" value="$(arg greet_on_startup)" />
+    </node>
+
+    <!-- Visual feedback: "what the robot sees" window. Subscribes
+         to the same image_topic vision_node uses. -->
+    <node
+      name="preview_node"
+      pkg="heal_o_ros"
+      type="preview_node.py"
+      output="screen"
+    >
+      <param name="image_topic" value="$(arg image_topic)" />
+    </node>
+  </group>
+</launch>
